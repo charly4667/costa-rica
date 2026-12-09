@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es-CR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Simulador oficial de financiamiento Roc Visioncom Costa Rica Fondos: tasa fija del 2,00% anual en USD ($) y Colones (₡), desde $5.000 hasta $250.000 USD.">
+  <title>Simulador Financiero — Roc Visioncom Costa Rica Fondos</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="favicon.svg" alt="Logo Roc Vision" class="brand-logo-svg" width="40" height="40">
+      <div><span>Roc <b>Vision</b></span><span class="brand-sub">Costa Rica Fondos</span></div>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="main-nav">
+      <a href="index.html#soluciones">Soluciones</a>
+      <a href="index.html#campana">Fin de Año 2%</a>
+      <a href="index.html#rgpd">RGPD &amp; Ley 8968</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a class="nav-cta" href="index.html">Inicio <span class="arrow">←</span></a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="page-hero">
+      <p class="eyebrow">SIMULADOR INSTITUCIONAL • DOBLE DIVISA</p>
+      <h1>Proyecte su financiamiento al <em>2,00% anual.</em></h1>
+      <p>
+        Seleccione la divisa de su preferencia (Dólares USD o Colones Costarricenses CRC), ingrese un monto entre <strong>$5.000</strong> y <strong>$250.000 USD</strong> (o equivalente en colones) y consulte su tabla de amortización.
+      </p>
+    </div>
+
+    <div class="calculator-layout">
+      <form class="calc-form" id="calculatorForm">
+        <div class="currency-switch">
+          <label>Divisa de cálculo:</label>
+          <div class="currency-pills" role="group" aria-label="Selección de divisa">
+            <button type="button" class="currency-btn active" data-curr="USD">USD ($) Dólares</button>
+            <button type="button" class="currency-btn" data-curr="CRC">CRC (₡) Colones</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="financingType">Modalidad de financiamiento</label>
+          <select id="financingType">
+            <option value="personal">Financiamiento Personal (2,00% anual)</option>
+            <option value="business">Financiamiento Empresarial (2,00% anual)</option>
+            <option value="project">Financiamiento de Proyectos (2,00% anual)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="amount">Monto solicitado</label>
+          <div class="input-prefix">
+            <span id="currPrefix">$</span>
+            <input id="amount" type="number" min="5000" max="250000" step="500" value="25000" required>
+          </div>
+          <small id="amountRangeHint" style="color:var(--muted);font-size:12px;display:block;margin-top:6px;">
+            Mínimo $5.000 USD — Máximo $250.000 USD
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="months">Plazo de amortización</label>
+          <select id="months">
+            <option value="12">12 meses (1 año)</option>
+            <option value="24">24 meses (2 años)</option>
+            <option value="36" selected>36 meses (3 años)</option>
+            <option value="48">48 meses (4 años)</option>
+            <option value="60">60 meses (5 años)</option>
+            <option value="84">84 meses (7 años)</option>
+            <option value="120">120 meses (10 años)</option>
+          </select>
+        </div>
+
+        <div class="disclaimer">
+          Cálculo indicativo bajo la tasa de campaña del <strong>2,00% anual fija</strong>. Los gastos administrativos de formalización (1,5%) se detallan por separado y no se incluyen en la cuota mensual.
+        </div>
+
+        <p class="inline-alert" id="calcError" hidden>
+          El monto debe situarse entre $5.000 y $250.000 USD (o entre ₡2.575.000 y ₡128.750.000 CRC), con un plazo de 12 a 120 meses.
+        </p>
+
+        <button class="button button-gold" type="submit" style="width:100%;">
+          Continuar al formulario oficial <span>↗</span>
+        </button>
+      </form>
+
+      <section class="calc-result" aria-live="polite">
+        <h2>Resumen de Simulación</h2>
+        <p style="color:#a9bcc2;font-size:13px;margin:6px 0 0;">Tasa fija de campaña: 2,00% anual (Black Friday &amp; Fin de Año)</p>
+
+        <div class="result-main">
+          <small>Cuota mensual estimada</small>
+          <strong id="monthlyPayment">$0</strong>
+          <span class="result-secondary" id="secondaryEquivalent">Equivalente referencial: ≈ ₡0 / mes</span>
+        </div>
+
+        <div class="result-grid">
+          <div>
+            <span>Costo total estimado</span>
+            <strong id="totalCost">$0</strong>
+          </div>
+          <div>
+            <span>Intereses totales (2%)</span>
+            <strong id="totalInterest">$0</strong>
+          </div>
+          <div>
+            <span>Gastos administrativos (1,5%)</span>
+            <strong id="applicationFee">$0</strong>
+          </div>
+          <div>
+            <span>Divisa seleccionada</span>
+            <strong id="currencyDisplay">USD ($)</strong>
+          </div>
+        </div>
+
+        <div class="amortization">
+          <table>
+            <thead>
+              <tr>
+                <th>Mes</th>
+                <th>Cuota</th>
+                <th>Capital</th>
+                <th>Interés</th>
+                <th>Saldo</th>
+              </tr>
+            </thead>
+            <tbody id="amortizationBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer-corporate">
+    <div class="footer-meta-bottom" style="padding-top:0;border-top:0;">
+      <span>© 2026 Roc Visioncom Costa Rica Fondos • Atención exclusiva: admin@roc-visioncom.online</span>
+      <div>
+        <a href="confidentialite.html">Privacidad &amp; RGPD</a> ·
+        <a href="conditions.html">Condiciones Generales</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
+

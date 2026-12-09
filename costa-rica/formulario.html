@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Roc Visioncom Costa Rica — orientación financiera clara y transparente.">
+  <link rel="canonical" href="https://www.roc-visioncom.online/index/costa-rica/formulario.html">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <title>Solicitud de financiamiento — Roc Visioncom Costa Rica</title>
+</head>
+<body data-page="application">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">RV</span>
+        <span>Roc Visioncom <small>Costa Rica</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#ofertas">Ofertas</a>
+        <a href="index.html#proceso">Proceso</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <a class="nav-cta" href="simulateur.html">Simular mi préstamo</a>
+      <button class="menu" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow-light">SOLICITUD DE FINANCIAMIENTO</span>
+        <h1>Cuéntanos qué quieres construir.</h1>
+        <p>Completa los datos necesarios para iniciar una primera conversación. No envíes documentos de identidad, estados de cuenta ni datos bancarios mediante este formulario.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <form class="form-card" id="application-form">
+          <h2>Tu solicitud, paso a paso.</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label>Nombre *</label>
+              <input name="first_name" required autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label>Apellidos *</label>
+              <input name="last_name" required autocomplete="family-name">
+            </div>
+            <div class="field">
+              <label>Correo electrónico *</label>
+              <input name="email" type="email" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label>Teléfono *</label>
+              <input name="phone" type="tel" required autocomplete="tel">
+            </div>
+            <div class="field">
+              <label>Provincia o región *</label>
+              <input name="region" required>
+            </div>
+            <div class="field">
+              <label>Cantón o ciudad *</label>
+              <input name="city" required>
+            </div>
+            <div class="field">
+              <label>Profesión *</label>
+              <input name="profession" required>
+            </div>
+            <div class="field">
+              <label>Empleador o actividad *</label>
+              <input name="employer" required>
+            </div>
+            <div class="field">
+              <label>Tipo de proyecto *</label>
+              <input name="project_type" required>
+            </div>
+            <div class="field">
+              <label>Finalidad del financiamiento *</label>
+              <input name="purpose" required>
+            </div>
+            <div class="field full">
+              <label>Descripción del proyecto *</label>
+              <textarea name="description" rows="5" required></textarea>
+            </div>
+            <div class="field">
+              <label>Ingresos mensuales aproximados *</label>
+              <input name="monthly_income" type="number" min="0" required>
+            </div>
+            <div class="field">
+              <label>Gastos mensuales aproximados *</label>
+              <input name="monthly_expenses" type="number" min="0" required>
+            </div>
+            <div class="field">
+              <label>Tipo de financiamiento</label>
+              <input name="financing_type" readonly>
+            </div>
+            <div class="field">
+              <label>Monto solicitado</label>
+              <input name="requested_amount" readonly>
+            </div>
+            <div class="field">
+              <label>Plazo deseado</label>
+              <input name="duration_months" readonly>
+            </div>
+            <div class="field">
+              <label>Tasa aplicada</label>
+              <input name="annual_rate" readonly>
+            </div>
+            <div class="field">
+              <label>Cuota mensual estimada</label>
+              <input name="estimated_payment" readonly>
+            </div>
+            <div class="field">
+              <label>Coste total estimado</label>
+              <input name="estimated_total" readonly>
+            </div>
+            <div class="field">
+              <label>Gastos bancarios estimados (1,5 %)</label>
+              <input name="application_fee" readonly>
+            </div>
+          </div>
+          <label class="checkbox">
+            <input type="checkbox" name="privacy_accepted" required>
+            <span>Acepto la <a href="confidentialite.html"><u>Política de privacidad</u></a>.</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" name="terms_accepted" required>
+            <span>Acepto los <a href="conditions.html"><u>Términos y condiciones</u></a>.</span>
+          </label>
+          <input type="hidden" name="terms_version" value="2026-10-21">
+          <button class="button button-primary" type="submit">Enviar mi solicitud →</button>
+          <div class="status">
+            <span data-state="sending" hidden>Enviando tu solicitud…</span>
+            <span data-state="success" hidden>Solicitud enviada correctamente.</span>
+            <span data-state="error" hidden>No se pudo enviar. Revisa los datos e inténtalo de nuevo.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark">RV</span>
+          <span>Roc Visioncom <small>Costa Rica</small></span>
+        </a>
+        <p>Orientación financiera clara para personas, profesionales y empresas en Costa Rica.</p>
+      </div>
+      <div class="footer-links">
+        <a href="conditions.html">Términos y conditions</a>
+        <a href="confidentialite.html">Política de privacidad</a>
+        <a href="mailto:contact@roc-visioncom.online">Contacto</a>
+      </div>
+    </div>
+    <div class="container copyright">© 2026 Roc Visioncom. Todos los derechos reservados.</div>
+  </footer>
+  <script src="script.js"></script>
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6ad8f89f44603034b5c8501b/1k5fomcc1';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1, s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+</body>
+</html>

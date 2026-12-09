@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /confirmation.html
+Sitemap: https://www.roc-visioncom.cr/sitemap.xml

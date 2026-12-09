@@ -1,0 +1,14 @@
+[build]
+  publish = "."
+  functions = "costa-rica-fondos/netlify/functions"
+
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "ADMIN_EMAIL,PORT,RESEND_FROM"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200

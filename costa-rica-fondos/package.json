@@ -1,0 +1,13 @@
+{
+  "name": "roc-visioncom-costa-rica-fondos",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Roc Visioncom Costa Rica Fondos — Plataforma corporativa de financiamiento 2% (USD & CRC) con Supabase y Resend",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es-CR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Formulario oficial de solicitud de financiamiento Roc Visioncom Costa Rica Fondos. Tasa fija del 2,00% anual. Registro seguro en Supabase y acuse de recibo por correo.">
+  <title>Solicitud Oficial — Roc Visioncom Costa Rica Fondos</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="favicon.svg" alt="Logo Roc Vision" class="brand-logo-svg" width="40" height="40">
+      <div><span>Roc <b>Vision</b></span><span class="brand-sub">Costa Rica Fondos</span></div>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="main-nav">
+      <a href="index.html#soluciones">Soluciones</a>
+      <a href="index.html#rgpd">RGPD &amp; Ley 8968</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a class="nav-cta" href="simulateur.html">Volver al simulador <span class="arrow">←</span></a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div style="max-width:960px;margin:0 auto;">
+      <div class="page-hero">
+        <p class="eyebrow">EXPEDIENTE DE SOLICITUD • COSTA RICA</p>
+        <h1>Solicitud oficial de <em>financiamiento.</em></h1>
+        <p>
+          Complete sus datos para registrar su expediente y recibir el acuse de recibo oficial en su correo electrónico. Toda comunicación se realiza únicamente vía <strong>admin@roc-visioncom.online</strong>.
+        </p>
+      </div>
+
+      <p class="inline-alert" id="missingSimulation" hidden>
+        No se detectó una simulación previa. Por favor <a href="simulateur.html"><u>regrese al simulador</u></a> para definir el monto y plazo antes de enviar su solicitud.
+      </p>
+
+      <form class="form-card" id="applicationForm">
+        <h2 class="form-section-title">Resumen de la simulación</h2>
+        <div class="result-grid" style="background:var(--paper);padding:20px;border:1px solid var(--line);margin-bottom:28px;">
+          <div><span>Modalidad</span><strong data-sim="type">—</strong></div>
+          <div><span>Monto solicitado</span><strong data-sim="amount">—</strong></div>
+          <div><span>Plazo</span><strong data-sim="months">—</strong></div>
+          <div><span>Cuota mensual (2,00% fijo)</span><strong data-sim="payment" style="color:var(--teal);">—</strong></div>
+        </div>
+
+        <h2 class="form-section-title">Identificación del solicitante</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first_name">Nombre *</label>
+            <input id="first_name" name="first_name" required autocomplete="given-name" placeholder="Ej. Roberto">
+          </div>
+          <div class="form-group">
+            <label for="last_name">Apellidos *</label>
+            <input id="last_name" name="last_name" required autocomplete="family-name" placeholder="Ej. Méndez Solís">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Correo electrónico de contacto *</label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="su.correo@ejemplo.cr">
+          </div>
+          <div class="form-group">
+            <label for="phone">Teléfono de contacto (Costa Rica) *</label>
+            <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="Ej. +506 8888 8888">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="identification_number">Cédula de identidad / Jurídica / DIMEX *</label>
+            <input id="identification_number" name="identification_number" required placeholder="Ej. 1-1234-5678 o 3-101-123456">
+          </div>
+          <div class="form-group">
+            <label for="occupation">Ocupación, profesión o actividad económica *</label>
+            <input id="occupation" name="occupation" required placeholder="Ej. Gerente comercial, Empresario...">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="province">Provincia *</label>
+            <select id="province" name="province" required>
+              <option value="">Seleccione una provincia</option>
+              <option value="San José">San José</option>
+              <option value="Alajuela">Alajuela</option>
+              <option value="Cartago">Cartago</option>
+              <option value="Heredia">Heredia</option>
+              <option value="Guanacaste">Guanacaste</option>
+              <option value="Puntarenas">Puntarenas</option>
+              <option value="Limón">Limón</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="canton">Cantón / Distrito *</label>
+            <input id="canton" name="canton" required placeholder="Ej. Escazú, San Carlos, Belén...">
+          </div>
+        </div>
+
+        <h2 class="form-section-title">Información financiera del proyecto</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="purpose">Finalidad del financiamiento *</label>
+            <select id="purpose" name="purpose" required>
+              <option value="">Seleccione una finalidad</option>
+              <option value="Capital de trabajo empresarial">Capital de trabajo empresarial</option>
+              <option value="Adquisición de maquinaria o equipo">Adquisición de maquinaria o equipo</option>
+              <option value="Inversión inmobiliaria o remodelación">Inversión inmobiliaria o remodelación</option>
+              <option value="Desarrollo turístico o agroindustrial">Desarrollo turístico o agroindustrial</option>
+              <option value="Consolidación patrimonial / Personal">Consolidación patrimonial / Personal</option>
+              <option value="Otro proyecto estructurado">Otro proyecto estructurado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="monthly_income">Ingresos mensuales aproximados *</label>
+            <div class="input-prefix">
+              <span id="incomeCurrencyPrefix">$</span>
+              <input id="monthly_income" name="monthly_income" type="number" min="0" required placeholder="Monto mensual">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Descripción detallada del proyecto o necesidad *</label>
+          <textarea id="description" name="description" rows="4" required placeholder="Explique el destino de los fondos, plazo previsto de ejecución y cualquier información relevante para el análisis..."></textarea>
+        </div>
+
+        <div class="spam-warning-box" style="margin-bottom:22px;">
+          <strong>Comunicación por correo electrónico:</strong> Le contactaremos por correo desde <strong>admin@roc-visioncom.online</strong> en un plazo habitual de <strong>10 a 30 minutos</strong>. Si no visualiza el acuse de recibo en su bandeja principal, revise por precaución su carpeta de Spam.
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox" name="privacy_accepted" required>
+          <span>Autorizo el tratamiento de mis datos personales por parte de Roc Visioncom conforme a la <a href="confidentialite.html" target="_blank"><u>Política de Privacidad, la Ley N° 8968 de Costa Rica y el RGPD</u></a>.</span>
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" name="terms_accepted" required>
+          <span>He leído y acepto las <a href="conditions.html" target="_blank"><u>Condiciones Generales de Financiamiento (Tasa fija 2,00%)</u></a>.</span>
+        </label>
+
+        <button class="button button-gold" type="submit" style="width:100%;margin-top:14px;">
+          Registrar solicitud y enviar acuse de recibo <span>↗</span>
+        </button>
+
+        <div class="status-msg" id="applicationStatus">
+          <span class="sending" data-state="sending" hidden>Registrando expediente en base de datos y enviando acuse de recibo oficial...</span>
+          <span class="success" data-state="success" hidden>✓ Expediente registrado correctamente. Redirigiendo a su comprobante...</span>
+          <span class="error" data-state="error" hidden>Ocurrió un error al registrar la solicitud. Por favor intente nuevamente o escriba a admin@roc-visioncom.online.</span>
+        </div>
+
+        <p class="disclaimer">
+          Por seguridad, no adjunte contraseñas, PIN ni datos de tarjetas bancarias en este formulario. Cualquier documentación adicional será solicitada únicamente por correo electrónico desde admin@roc-visioncom.online.
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer-corporate">
+    <div class="footer-meta-bottom" style="padding-top:0;border-top:0;">
+      <span>© 2026 Roc Visioncom Costa Rica Fondos • Atención exclusiva: admin@roc-visioncom.online</span>
+      <div>
+        <a href="confidentialite.html">Privacidad &amp; RGPD</a> ·
+        <a href="conditions.html">Condiciones Generales</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="rv-loader-overlay" id="rvLoader" aria-hidden="true">
+    <div class="rv-spinner-wrap">
+      <div class="rv-spinner-ring"></div>
+      <img src="favicon.svg" alt="Roc Vision" class="rv-spinner-logo">
+    </div>
+    <div class="rv-loader-text">Registrando su expediente y enviando su acuse de recibo...</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
+

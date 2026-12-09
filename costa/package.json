@@ -1,0 +1,12 @@
+{
+  "name": "rocvisioncr",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "build": "rm -rf dist && mkdir -p dist && cp index.html styles.css script.js simulateur.html formulaire.html formulario.html confirmation.html conditions.html confidentialite.html robots.txt sitemap.xml manus-routes.json dist/"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

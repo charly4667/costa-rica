@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru-KG">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Официальная заявка на финансирование Roc Visioncom Кыргызстан: фиксированная ставка 2%, сумма от 10 000 €.">
+  <title>Заявка на финансирование — Roc Visioncom Кыргызстан</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+  <div class="topline">
+    <div class="topline-text">
+      <span data-i18n="topline">Финансовые решения для Кыргызстана • Надежный диалог с первого шага</span>
+    </div>
+    <div class="topline-controls">
+      <div class="lang-switch" role="group" aria-label="Тилди тандоо / Выбор языка">
+        <button type="button" class="lang-btn active" data-lang="ru">РУС</button>
+        <button type="button" class="lang-btn" data-lang="ky">КЫР</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">RV</span>
+      <span>Roc <b>Visioncom</b></span>
+    </a>
+    <button class="menu-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+    <nav class="main-nav">
+      <a href="index.html#servicios" data-i18n="nav_services">Услуги</a>
+      <a href="index.html#proyecto" data-i18n="nav_project">О проекте</a>
+      <a href="index.html#contacto" data-i18n="nav_contact">Контакты</a>
+      <a class="nav-cta" href="simulateur.html">
+        <span>←</span>
+        <span>Вернуться к калькулятору</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="form-page">
+      <div class="page-hero">
+        <div class="section-kicker">ОФОРМЛЕНИЕ ЗАЯВКИ</div>
+        <h1>Ваша заявка,<br><em>просто и понятно.</em></h1>
+        <p>
+          Заполните основные данные о вашем проекте. Эта информация поможет нашему специалисту подготовить персональное предложение по ставке 2%.
+        </p>
+      </div>
+
+      <p class="inline-alert" id="missingSimulation" hidden>
+        Данные расчета не найдены. Пожалуйста, сначала перейдите в <a href="simulateur.html"><u>онлайн-калькулятор</u></a> для выбора суммы и срока.
+      </p>
+
+      <form class="form-card" id="applicationForm">
+        <h2 class="form-section-title">Параметры вашего расчета</h2>
+        <div class="result-grid">
+          <div>
+            <span>Направление:</span>
+            <strong data-sim="type">—</strong>
+          </div>
+          <div>
+            <span>Запрашиваемая сумма:</span>
+            <strong data-sim="amount">—</strong>
+          </div>
+          <div>
+            <span>Срок:</span>
+            <strong data-sim="months">—</strong>
+          </div>
+          <div>
+            <span>Ежемесячный платеж (2%):</span>
+            <strong data-sim="payment" style="color:var(--gold);font-family:var(--serif);font-size:22px;">—</strong>
+          </div>
+        </div>
+
+        <!-- Hidden simulation values -->
+        <input type="hidden" id="sim_currency" name="sim_currency">
+        <input type="hidden" id="sim_amount" name="sim_amount">
+        <input type="hidden" id="sim_months" name="sim_months">
+        <input type="hidden" id="sim_type" name="sim_type">
+        <input type="hidden" id="sim_rate" name="sim_rate" value="2.00%">
+        <input type="hidden" id="sim_payment" name="sim_payment">
+        <input type="hidden" id="sim_fees" name="sim_fees">
+
+        <h2 class="form-section-title">Контактные данные заявителя</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first_name">Имя / Аты *</label>
+            <input id="first_name" name="first_name" required autocomplete="given-name" placeholder="Например: Азамат">
+          </div>
+          <div class="form-group">
+            <label for="last_name">Фамилия / Фамилиясы *</label>
+            <input id="last_name" name="last_name" required autocomplete="family-name" placeholder="Например: Бакиров">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Электронная почта / Email *</label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Номер телефона / Телефон номери *</label>
+            <input id="phone" name="phone" type="tel" placeholder="+996 700 000 000" required autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="oblast">Город / Область Кыргызстана *</label>
+            <select id="oblast" name="oblast" required>
+              <option value="">Выберите регион проживания / ведения бизнеса</option>
+              <option value="Бишкек">Бишкек шаары / г. Бишкек</option>
+              <option value="Чуйская область">Чүй облусу / Чуйская область</option>
+              <option value="Ош и Ошская область">Ош шаары жана Ош облусу / г. Ош и область</option>
+              <option value="Иссык-Кульская область">Ысык-Көл облусу / Иссык-Кульская область</option>
+              <option value="Джалал-Абадская область">Жалал-Абад облусу / Джалал-Абадская область</option>
+              <option value="Нарынская область">Нарын облусу / Нарынская область</option>
+              <option value="Таласская область">Талас облусу / Таласская область</option>
+              <option value="Баткенская область">Баткен облусу / Баткенская область</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="occupation">Род деятельности / Ишмердүүлүк түрү *</label>
+            <input id="occupation" name="occupation" required placeholder="Например: Предприниматель, специалист...">
+          </div>
+        </div>
+
+        <h2 class="form-section-title">О вашем проекте</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="purpose">Цель финансирования *</label>
+            <select id="purpose" name="purpose" required>
+              <option value="">Выберите цель</option>
+              <option value="Оборотный капитал">Пополнение оборотных средств / Жүгүртүү каражаттары</option>
+              <option value="Приобретение недвижимости">Покупка или ремонт недвижимости / Кыймылсыз мүлк</option>
+              <option value="Покупка оборудования и техники">Оборудование, техника или авто / Жабдуу жана техника</option>
+              <option value="Развитие агробизнеса">Агробизнес и фермерство / Айыл чарба</option>
+              <option value="Масштабирование бизнеса">Расширение коммерческой деятельности / Бизнести кеңейтүү</option>
+              <option value="Образование или личные цели">Образование или семейный проект / Билим берүү же жеке максат</option>
+              <option value="Другой проект">Другой проект / Башка долбоор</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="income">Примерный ежемесячный доход *</label>
+            <div class="input-prefix">
+              <span id="incomeCurrencyPrefix">€</span>
+              <input id="income" name="income" type="number" min="0" required placeholder="Ваш среднемесячный доход">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Краткое описание проекта / Долбоор тууралуу кыскача *</label>
+          <textarea id="description" name="description" rows="4" required placeholder="Опишите ваши задачи, ожидаемые результаты и важные детали..."></textarea>
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox" name="privacy" required>
+          <span>Я согласен(на) на обработку персональных данных в соответствии с <a href="confidentialite.html" target="_blank"><u>Политикой конфиденциальности</u></a>.</span>
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" name="terms" required>
+          <span>Я ознакомлен(а) и принимаю <a href="conditions.html" target="_blank"><u>Условия и положения</u></a>.</span>
+        </label>
+
+        <button class="button button-dark" type="submit" style="width:100%;justify-content:center;font-size:14px;padding:18px;">
+          <span>Отправить заявку</span>
+          <span>↗</span>
+        </button>
+
+        <div class="status" id="applicationStatus" style="margin-top:18px;">
+          <span data-state="sending" hidden style="color:var(--teal);font-weight:600;">
+            Отправка заявки... Сураныч, күтө туруңуз...
+          </span>
+          <span data-state="success" hidden style="color:#2d8666;font-weight:600;">
+            ✓ Заявка успешно отправлена! Перенаправление...
+          </span>
+          <span data-state="error" hidden style="color:#b94a52;font-weight:600;">
+            Не удалось отправить форму через сервер. Вы можете написать нам напрямую на contact@roc-visioncom.online или через WhatsApp.
+          </span>
+        </div>
+
+        <p class="disclaimer">
+          Пожалуйста, не указывайте в этой форме конфиденциальные банковские реквизиты, пароли или секретные коды. Вся последующая верификация осуществляется через защищенные каналы связи с официальным представителем.
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <!-- Prestigious Corporate Footer -->
+  <footer class="footer-corporate">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand brand-footer" href="index.html">
+          <span class="brand-mark">RV</span>
+          <span>Roc <b>Visioncom</b></span>
+        </a>
+        <p style="margin-top:18px;">
+          Прозрачные финансовые решения по фиксированной ставке 2% годовых в евро (€) и национальной валюте (сом) для частных лиц, предпринимателей и предприятий Кыргызской Республики.
+        </p>
+        <div class="footer-trust-badge">
+          <span class="dot"></span>
+          <span>256-bit SSL шифрование • Защита данных</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Финансирование</h3>
+        <ul>
+          <li><a href="simulateur.html?type=personal">Персональное (2%)</a></li>
+          <li><a href="simulateur.html?type=business">Бизнес и предприятия (2%)</a></li>
+          <li><a href="simulateur.html?type=project">Инвестиции в проекты (2%)</a></li>
+          <li><a href="simulateur.html">Калькулятор платежей</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Информация</h3>
+        <ul>
+          <li><a href="index.html#proyecto">О проекте Roc Visioncom</a></li>
+          <li><a href="index.html#valores">Принципы и ценности</a></li>
+          <li><a href="conditions.html">Условия и положения</a></li>
+          <li><a href="confidentialite.html">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Контакты в Кыргызстане</h3>
+        <p style="margin-bottom:8px;"><strong>Email:</strong> <a href="mailto:contact@roc-visioncom.online">contact@roc-visioncom.online</a></p>
+        <p style="margin-bottom:8px;"><strong>Телефон / WhatsApp:</strong> <a href="tel:+18737275032">+1 873 727 5032</a></p>
+        <p style="margin-bottom:8px;"><strong>Адрес:</strong> Кыргызская Республика, г. Бишкек</p>
+      </div>
+    </div>
+    <div class="footer-meta-bottom">
+      <span>© 2026 Roc Visioncom Кыргызстан. Все права защищены.</span>
+      <div>
+        <a href="confidentialite.html">Политика конфиденциальности</a> • 
+        <a href="conditions.html">Условия обслуживания</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6ad8f89f44603034b5c8501b/1k5fomcc1';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1, s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+</body>
+
+</html>
+

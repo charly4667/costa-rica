@@ -1,0 +1,12 @@
+{
+  "routes": [
+    { "path": "/", "title": "Roc Visioncom Costa Rica Fondos — Financiamiento Corporativo 2%" },
+    { "path": "/simulateur.html", "title": "Simulador de Financiamiento — Roc Visioncom Costa Rica" },
+    { "path": "/formulaire.html", "title": "Solicitud de Financiamiento — Roc Visioncom Costa Rica" },
+    { "path": "/formulario.html", "title": "Solicitud de Financiamiento — Roc Visioncom Costa Rica" },
+    { "path": "/confirmation.html", "title": "Acuse de Recibo — Roc Visioncom Costa Rica" },
+    { "path": "/conditions.html", "title": "Condiciones Generales — Roc Visioncom Costa Rica" },
+    { "path": "/confidentialite.html", "title": "Política de Privacidad, Ley 8968 y RGPD — Roc Visioncom" }
+  ]
+}
+

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Roc Visioncom Costa Rica — orientación financiera clara y transparente.">
+  <link rel="canonical" href="https://www.roc-visioncom.online/index/costa-rica/simulateur.html">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <title>Simulador — Roc Visioncom Costa Rica</title>
+</head>
+<body data-page="simulator">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">RV</span>
+        <span>Roc Visioncom <small>Costa Rica</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#ofertas">Ofertas</a>
+        <a href="index.html#proceso">Proceso</a>
+        <a href="index.html#contacto">Contacto</a>
+      </nav>
+      <a class="nav-cta" href="simulateur.html">Simular mi préstamo</a>
+      <button class="menu" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow-light">SIMULADOR</span>
+        <h1>Proyecta tu cuota antes de decidir.</h1>
+        <p>Introduce el monto y el plazo que tienes en mente. La estimación es orientativa, sin compromiso y no constituye una oferta de crédito.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container calculator-layout">
+        <div class="calculator-card dark">
+          <span class="eyebrow">TU ESCENARIO</span>
+          <h2>Empieza con tus propios números.</h2>
+          <div class="field">
+            <label for="loan-amount">Monto solicitado (USD)</label>
+            <input id="loan-amount" type="number" min="5000" max="500000" step="1" value="25000" required>
+          </div>
+          <div class="field">
+            <label for="loan-months">Plazo deseado (meses)</label>
+            <input id="loan-months" type="number" min="12" max="120" step="1" value="36" required>
+          </div>
+          <div class="field">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <label for="loan-type" style="margin:0;">Tipo de financiamiento</label>
+              <span id="rate-output" style="font-weight:700;color:var(--mint);font-size:13px;">3,00 %</span>
+            </div>
+            <select id="loan-type">
+              <option value="personal">Financiamiento personal</option>
+              <option value="business">Financiamiento para empresas</option>
+              <option value="project">Financiamiento para proyectos</option>
+            </select>
+          </div>
+          <p style="color:#cfe7d7;font-size:13px">Tasas anuales orientativas: personal 3 %, empresas 3,5 %, proyectos 4 %.</p>
+        </div>
+        <div>
+          <div class="result-grid">
+            <div class="result featured">
+              <span>Cuota mensual estimada</span>
+              <strong id="monthly-result">—</strong>
+            </div>
+            <div class="result">
+              <span>Coste total estimado</span>
+              <strong id="total-result">—</strong>
+            </div>
+            <div class="result">
+              <span>Intereses estimados</span>
+              <strong id="interest-result">—</strong>
+            </div>
+          </div>
+          <div class="result" style="margin-bottom:20px">
+            <span>Gastos bancarios estimados (1,5 %)</span>
+            <strong id="fee-result">—</strong>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mes</th>
+                  <th>Cuota</th>
+                  <th>Intereses</th>
+                  <th>Capital</th>
+                  <th>Saldo</th>
+                </tr>
+              </thead>
+              <tbody id="amortization-body"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:22px">
+            <button class="button button-primary" id="continue-request" type="button">Continuar con mi solicitud →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark">RV</span>
+          <span>Roc Visioncom <small>Costa Rica</small></span>
+        </a>
+        <p>Orientación financiera clara para personas, profesionales y empresas en Costa Rica.</p>
+      </div>
+      <div class="footer-links">
+        <a href="conditions.html">Términos y condiciones</a>
+        <a href="confidentialite.html">Política de privacidad</a>
+        <a href="mailto:contact@roc-visioncom.online">Contacto</a>
+      </div>
+    </div>
+    <div class="container copyright">© 2026 Roc Visioncom. Todos los derechos reservados.</div>
+  </footer>
+  <script src="script.js"></script>
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6ad8f89f44603034b5c8501b/1k5fomcc1';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1, s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+</body>
+</html>

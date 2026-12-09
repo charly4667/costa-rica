@@ -1,0 +1,14 @@
+{
+  "name": "rocvision-kyrgyzstan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Roc Visioncom Kyrgyzstan - Financial solutions in Euro and KGS at 2% rate",
+  "scripts": {
+    "start": "node server.js",
+    "build": "rm -rf dist && mkdir -p dist && cp index.html styles.css script.js simulateur.html formulaire.html formulario.html confirmation.html conditions.html confidentialite.html robots.txt sitemap.xml manus-routes.json dist/"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+

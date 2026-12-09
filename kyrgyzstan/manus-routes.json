@@ -1,0 +1,12 @@
+{
+  "routes": [
+    { "path": "/", "title": "Roc Visioncom Кыргызстан" },
+    { "path": "/simulateur.html", "title": "Калькулятор / Калькулятор — Roc Visioncom" },
+    { "path": "/formulaire.html", "title": "Заявка на финансирование / Каржылоо өтүнмөсү — Roc Visioncom" },
+    { "path": "/formulario.html", "title": "Заявка на финансирование / Каржылоо өтүнмөсү — Roc Visioncom" },
+    { "path": "/confirmation.html", "title": "Заявка принята / Өтүнмө кабыл алынды — Roc Visioncom" },
+    { "path": "/conditions.html", "title": "Условия и положения / Жалпы шарттар — Roc Visioncom" },
+    { "path": "/confidentialite.html", "title": "Политика конфиденциальности / Купуялык саясаты — Roc Visioncom" }
+  ]
+}
+

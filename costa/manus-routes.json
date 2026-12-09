@@ -1,0 +1,11 @@
+{
+  "routes": [
+    { "path": "/", "title": "Roc Visioncom Costa Rica" },
+    { "path": "/simulateur.html", "title": "Simulador — Roc Visioncom" },
+    { "path": "/formulario.html", "title": "Solicitud de financiamiento — Roc Visioncom" },
+    { "path": "/formulaire.html", "title": "Solicitud de financiamiento — Roc Visioncom" },
+    { "path": "/confirmation.html", "title": "Solicitud recibida — Roc Visioncom" },
+    { "path": "/conditions.html", "title": "Condiciones Generales — Roc Visioncom" },
+    { "path": "/confidentialite.html", "title": "Política de Privacidad — Roc Visioncom" }
+  ]
+}
